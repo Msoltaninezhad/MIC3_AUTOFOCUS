@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from matplotlib.figure import Figure
 from sklearn.metrics import roc_auc_score
 
 
@@ -63,6 +64,22 @@ def summarize(root, seeds):
                             "paired_delta": diff.mean(), "region_ci_low": np.quantile(boot, .025, axis=0),
                             "region_ci_high": np.quantile(boot, .975, axis=0)})
     summary.to_csv(root / f"summary_seeds_{suffix}.csv")
+    fig = Figure(figsize=(8, 4), layout="constrained")
+    for ax, metric, title in zip(fig.subplots(1, 2),
+                                 ["target_recall", "one_step_false_stop"],
+                                 ["Correct STOP at target", "False STOP one step away"]):
+        scores = region[metric].unstack("arm")[["pair", "triplet"]] * 100
+        ax.plot([0, 1], scores.T.to_numpy(), color="0.68", alpha=0.5, linewidth=0.8)
+        mean = scores.mean()
+        ax.plot([0, 1], mean, "o-", color="#075b89", linewidth=3)
+        for i, value in enumerate(mean):
+            ax.annotate(f"{value:.1f}%", (i, value), xytext=(0, 8),
+                        textcoords="offset points", ha="center", color="#07486e")
+        ax.set(xticks=[0, 1], xticklabels=["Pair", "Triplet"], xlim=(-0.25, 1.25),
+               ylim=(-4, 108), ylabel="Observations (%)", title=title)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.suptitle(f"Held-out regions · {len(seeds)} seed(s)\nEach gray line is one region; blue is the region average.")
+    fig.savefig(root / f"stop_comparison_{suffix}.png", dpi=150)
     print(summary.round(4).to_string())
 
 

@@ -1,0 +1,117 @@
+{
+  "config": {
+    "protocol": "focus-triplet",
+    "radius": 5,
+    "seed": 0,
+    "fold": 2,
+    "duration_selection_validation": [
+      "vol_07",
+      "vol_10",
+      "vol_15",
+      "vol_17",
+      "vol_31",
+      "vol_32",
+      "vol_34",
+      "vol_40"
+    ],
+    "splits": {
+      "train": [
+        "vol_01",
+        "vol_02",
+        "vol_03",
+        "vol_05",
+        "vol_07",
+        "vol_08",
+        "vol_09",
+        "vol_10",
+        "vol_11",
+        "vol_12",
+        "vol_13",
+        "vol_14",
+        "vol_15",
+        "vol_16",
+        "vol_17",
+        "vol_20",
+        "vol_21",
+        "vol_23",
+        "vol_25",
+        "vol_26",
+        "vol_28",
+        "vol_29",
+        "vol_30",
+        "vol_31",
+        "vol_32",
+        "vol_33",
+        "vol_34",
+        "vol_36",
+        "vol_37",
+        "vol_38",
+        "vol_39",
+        "vol_40"
+      ],
+      "test": [
+        "vol_04",
+        "vol_06",
+        "vol_18",
+        "vol_19",
+        "vol_22",
+        "vol_24",
+        "vol_27",
+        "vol_35"
+      ]
+    },
+    "calibration": "cross-fitted on 32 outer-training regions at selected epoch",
+    "target_recall": 0.8,
+    "polar_columns": [
+      "steer_lmin_s2",
+      "polar_total",
+      "polar_s0_b0",
+      "polar_s0_b1",
+      "polar_s0_b2",
+      "polar_s1_b0",
+      "polar_s1_b1",
+      "polar_s1_b2",
+      "polar_s2_b0",
+      "polar_s2_b1",
+      "polar_s2_b2",
+      "polar_s3_b0",
+      "polar_s3_b1",
+      "polar_s3_b2"
+    ],
+    "table_sha256": "107778edc291036cfca7c319fa60be7371f679cbdc860ac00832ff7648a14606",
+    "upstream_revision": "95d5048c8623050ba747a8a16940952c23c87350",
+    "epochs": 4,
+    "draws_per_epoch": 8192,
+    "batch_size": 32,
+    "lr": 0.001
+  },
+  "threshold": 0.006856393534690142,
+  "macro": {
+    "offset_mae_steps": 1.2793566809439825,
+    "all_three_offsets_exact": 0.03766691861929957,
+    "target_recall": 0.75,
+    "one_step_false_stop": 0.1875,
+    "off_target_false_stop": 0.010291157388634653,
+    "one_step_false_stop_z": 0.0,
+    "one_step_false_stop_x": 0.25,
+    "one_step_false_stop_y": 0.3125
+  },
+  "refit_history": [
+    {
+      "epoch": 1,
+      "loss": 1.8659257888793945
+    },
+    {
+      "epoch": 2,
+      "loss": 1.5462239980697632
+    },
+    {
+      "epoch": 3,
+      "loss": 1.3926883935928345
+    },
+    {
+      "epoch": 4,
+      "loss": 1.2485424280166626
+    }
+  ]
+}
