@@ -1,0 +1,24 @@
+{
+  "macro": {
+    "offset_mae_steps": 1.1078945158310236,
+    "all_three_offsets_exact": 0.06046863189720333,
+    "target_recall": 0.75,
+    "one_step_false_stop": 0.041666666666666664,
+    "off_target_false_stop": 0.001395687308115623,
+    "one_step_false_stop_z": 0.0,
+    "one_step_false_stop_x": 0.0,
+    "one_step_false_stop_y": 0.125
+  },
+  "epoch": 5,
+  "threshold": 0.22477403283119202,
+  "test_volumes": [
+    "vol_01",
+    "vol_02",
+    "vol_05",
+    "vol_09",
+    "vol_16",
+    "vol_20",
+    "vol_28",
+    "vol_39"
+  ]
+}
