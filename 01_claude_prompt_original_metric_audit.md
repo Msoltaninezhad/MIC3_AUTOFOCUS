@@ -33,6 +33,32 @@ Use the real 388 × 388 grayscale SEM-FASTGym frames. Start with our six selecte
 
 ## 3. Completion and review
 
-**Claude handoff** — Pending. When finished, change this to **Ready for Codex review**. Link the implementation commit or PR and results table. Include the command to reproduce the results, which tests passed or failed, and any open issues. Push the updated handoff to the shared branch so Codex can read it.
+**Claude handoff** — **Ready for Codex review** (16 December 2026).
+
+1. **Implementation commit:** [`4fc6be260e3ca04d81a075accb332dc5a0221c74`](https://github.com/Msoltaninezhad/MIC3_AUTOFOCUS/commit/4fc6be260e3ca04d81a075accb332dc5a0221c74) on `main`.
+2. **Reply and results table:** [01_claude_reply_original_metric_audit.md](01_claude_reply_original_metric_audit.md). The six-versus-eight table is section 8.2; runtime is section 5.
+3. **Results path:** `results/01_metric_audit/`. The per-frame table `metric_table.csv` (11 MB) is not committed; command 3 below regenerates it.
+4. **Commands**, from the repository root, Python 3.10.9 with `requirements.txt`:
+
+   ```bash
+   python tests/test_source_parity.py                      # 1. parity as assertions
+   python scripts/01_source_parity.py                      # 2. parity tables and constant-image inputs
+   python scripts/02_compute_metric_table.py --workers 20  # 3. all 25,346 frames, about 6 minutes
+   python scripts/03_runtime.py --frames 300               # 4. per-family runtime
+   python scripts/04_detectability.py                      # 5. centerline sweeps and stop test
+   python scripts/06_hfsum_threshold.py                    # 6. high-frequency sum threshold follow-up
+   python scripts/05_direction.py                          # 7. six versus eight, about 22 minutes
+   ```
+
+   Paths default to the sibling folders `../3.25/multi-marker-similarity` and `../3.25/SEM-FASTGym-main`; override with `MIC3_MMSIM_DIR`, `MIC3_FASTGYM_DIR`, `MIC3_DATA_DIR`.
+5. **Tests:** `tests/test_source_parity.py` passed 4 of 4, run directly. pytest is not installed on this machine, so the file has not been run under pytest. `scripts/01_source_parity.py` reported PARITY PASSED: 45 real frames, 1,125 values, all bit-identical except the 12-sector sum check, which differs by at most 2 × 10⁻¹⁶ relative.
+6. **Failures and open issues:**
+   1. `vol_14` has the sector-to-stigmator map reversed (cosine −0.97 to the other 39 regions) and is the weakest region, 0.51 balanced accuracy.
+   2. High-frequency sum at its published threshold is the best value at the expert setting in only 19, 20 and 21 of 40 regions.
+   3. The two published Multi-Marker pipelines normalise images differently (2024 script: min-max; 2025 loader: divide by maximum). Results use the 2025 one; the 2024 one is reported as a sensitivity output and is worse on SEM.
+   4. On a blank or constant frame, upstream FRC returns its best possible resolution (2.0) and NaN for the sum.
+   5. The pair classifiers are a weak stop rule: a stop is declared on 21% of pairs ending at the expert frame.
+   6. SEM-FASTGym declares Python 3.11 or later; this ran on 3.10.9. Its package `__init__` needs Gymnasium, so `mic3/upstream.py` loads the three modules through a namespace module without running `__init__`.
+   7. Not tested: a fresh checkout on another machine, pairs separated by a stigmator move, and specimen-grouped splits.
 
 **Codex review** — Pending. Record the commit reviewed, checks run, and the outcome (**Verified** or **Changes requested**).
