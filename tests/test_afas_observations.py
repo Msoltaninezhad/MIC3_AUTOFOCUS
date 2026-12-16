@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from mic3.afas_cnn import AXES, POLAR, Observations
+from mic3.afas_cnn import AFASNet, AXES, POLAR, Observations
 
 
 def small_grid():
@@ -20,6 +20,20 @@ def small_grid():
 
 
 class ObservationTests(unittest.TestCase):
+    def test_frozen_frame_cache_matches_direct_inference(self):
+        torch.manual_seed(1)
+        net = AFASNet(5, torch.zeros(len(POLAR)), torch.ones(len(POLAR))).eval()
+        frames = torch.randint(256, (5, 1, 388, 388), dtype=torch.uint8)
+        ids = torch.tensor([[0, 1, 2], [3, 4, 0]])
+        polar = torch.rand(2, 3, len(POLAR)) + 0.1
+        moves = torch.tensor([[[1., 0, 0], [-1., 0, 0]]] * 2)
+        with torch.inference_mode():
+            direct = net(frames[ids], polar, moves)
+            embeddings = net.encoder(frames.float() / 255)
+            cached = net.from_embeddings(embeddings[ids], polar, moves)
+        for expected, actual in zip(direct, cached):
+            torch.testing.assert_close(actual, expected)
+
     def test_matched_focus_examples(self):
         frames = small_grid()
         pair = Observations(frames, "focus-pair")

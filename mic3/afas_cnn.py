@@ -117,10 +117,14 @@ class AFASNet(nn.Module):
         batch, views = images.shape[:2]
         pixels = images.flatten(0, 1).float() / 255.0
         encoded = self.encoder(pixels).reshape(batch, views, -1)
+        return self.from_embeddings(encoded, polar, relative_moves)
+
+    def from_embeddings(self, encoded, polar, relative_moves):
+        """Score acquired views after encoding. Embeddings may be cached for a frozen model."""
         features = (polar.clamp_min(1e-30).log() - self.polar_mean) / self.polar_scale
         descriptors = torch.cat((encoded, features), dim=-1)
         centre = descriptors[:, 0]
         changes = descriptors[:, 1:] - centre[:, None]
         evidence = self.compare(torch.cat((changes, relative_moves), dim=-1)).mean(dim=1)
         h = self.head(torch.cat((centre, evidence), dim=-1))
-        return self.offset(h).reshape(batch, 3, -1), self.stop(h).squeeze(1)
+        return self.offset(h).reshape(h.shape[0], 3, -1), self.stop(h).squeeze(1)
