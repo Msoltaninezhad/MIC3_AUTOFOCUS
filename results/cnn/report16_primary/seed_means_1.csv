@@ -1,0 +1,3 @@
+arm,seed,target_recall,one_step_false_stop,off_target_false_stop,offset_mae_steps,all_three_offsets_exact,target_vs_near_auc,one_step_false_stop_z,one_step_false_stop_x,one_step_false_stop_y
+pair,1,0.9375,0.6875,0.34952787937841384,1.8429395862007696,0.013422854602508227,0.846875,0.5125,0.74375,0.80625
+triplet,1,0.825,0.3875,0.1798420869843187,1.3218647236468306,0.04465403363671756,0.9041666666666666,0.1125,0.4875,0.5625

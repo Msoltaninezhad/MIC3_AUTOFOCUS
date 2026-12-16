@@ -1,0 +1,137 @@
+{
+  "config": {
+    "protocol": "focus-triplet",
+    "radius": 5,
+    "seed": 1,
+    "fold": 2,
+    "duration_selection_validation": [
+      "vol_07",
+      "vol_10",
+      "vol_15",
+      "vol_17",
+      "vol_31",
+      "vol_32",
+      "vol_34",
+      "vol_40"
+    ],
+    "splits": {
+      "train": [
+        "vol_01",
+        "vol_02",
+        "vol_03",
+        "vol_05",
+        "vol_07",
+        "vol_08",
+        "vol_09",
+        "vol_10",
+        "vol_11",
+        "vol_12",
+        "vol_13",
+        "vol_14",
+        "vol_15",
+        "vol_16",
+        "vol_17",
+        "vol_20",
+        "vol_21",
+        "vol_23",
+        "vol_25",
+        "vol_26",
+        "vol_28",
+        "vol_29",
+        "vol_30",
+        "vol_31",
+        "vol_32",
+        "vol_33",
+        "vol_34",
+        "vol_36",
+        "vol_37",
+        "vol_38",
+        "vol_39",
+        "vol_40"
+      ],
+      "test": [
+        "vol_04",
+        "vol_06",
+        "vol_18",
+        "vol_19",
+        "vol_22",
+        "vol_24",
+        "vol_27",
+        "vol_35"
+      ]
+    },
+    "calibration": "cross-fitted on 32 outer-training regions at selected epoch",
+    "target_recall": 0.8,
+    "polar_columns": [
+      "steer_lmin_s2",
+      "polar_total",
+      "polar_s0_b0",
+      "polar_s0_b1",
+      "polar_s0_b2",
+      "polar_s1_b0",
+      "polar_s1_b1",
+      "polar_s1_b2",
+      "polar_s2_b0",
+      "polar_s2_b1",
+      "polar_s2_b2",
+      "polar_s3_b0",
+      "polar_s3_b1",
+      "polar_s3_b2"
+    ],
+    "table_sha256": "107778edc291036cfca7c319fa60be7371f679cbdc860ac00832ff7648a14606",
+    "upstream_revision": "95d5048c8623050ba747a8a16940952c23c87350",
+    "epochs": 9,
+    "draws_per_epoch": 8192,
+    "batch_size": 32,
+    "lr": 0.001
+  },
+  "threshold": 5.4803447710582986e-05,
+  "macro": {
+    "offset_mae_steps": 0.9265474090870917,
+    "all_three_offsets_exact": 0.06916729654824894,
+    "target_recall": 0.75,
+    "one_step_false_stop": 0.375,
+    "off_target_false_stop": 0.5256690609975091,
+    "one_step_false_stop_z": 0.375,
+    "one_step_false_stop_x": 0.3125,
+    "one_step_false_stop_y": 0.4375
+  },
+  "refit_history": [
+    {
+      "epoch": 1,
+      "loss": 1.8670376539230347
+    },
+    {
+      "epoch": 2,
+      "loss": 1.5526611804962158
+    },
+    {
+      "epoch": 3,
+      "loss": 1.3466030359268188
+    },
+    {
+      "epoch": 4,
+      "loss": 1.242935299873352
+    },
+    {
+      "epoch": 5,
+      "loss": 1.1588646173477173
+    },
+    {
+      "epoch": 6,
+      "loss": 1.0113862752914429
+    },
+    {
+      "epoch": 7,
+      "loss": 0.9124115705490112
+    },
+    {
+      "epoch": 8,
+      "loss": 0.8511747121810913
+    },
+    {
+      "epoch": 9,
+      "loss": 0.7903363108634949
+    }
+  ]
+}
