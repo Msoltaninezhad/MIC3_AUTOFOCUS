@@ -44,6 +44,12 @@ def summarize(root, seeds):
                                target_views=int((d == 0).sum()), near_views=int((d == 1).sum()),
                                recognized=int(stop[d == 0].sum()), false_near=int(stop[d == 1].sum()),
                                target_vs_near_auc=roc_auc_score(d[near] == 0, g.stop_score[near]))
+                    for axis in ("z", "x", "y"):
+                        truth = -np.sign(g["i" + axis].to_numpy())
+                        guess = np.sign(g["pred_" + axis].to_numpy())
+                        row[f"balanced_direction_{axis}"] = np.mean([
+                            (guess[truth == sign] == sign).mean() for sign in np.unique(truth)
+                        ])
                     groups.append(row)
     df = pd.DataFrame(groups)
     if len(df) != 2 * len(seeds) * 40:
@@ -52,7 +58,8 @@ def summarize(root, seeds):
     df.to_csv(root / f"region_metrics_seeds_{suffix}.csv", index=False)
     metrics = ["target_recall", "one_step_false_stop", "off_target_false_stop", "offset_mae_steps",
                "all_three_offsets_exact", "target_vs_near_auc",
-               "one_step_false_stop_z", "one_step_false_stop_x", "one_step_false_stop_y"]
+               "one_step_false_stop_z", "one_step_false_stop_x", "one_step_false_stop_y",
+               "balanced_direction_z", "balanced_direction_x", "balanced_direction_y"]
     per_seed = df.groupby(["arm", "seed"])[metrics].mean()
     per_seed.to_csv(root / f"seed_means_{suffix}.csv")
     region = df.groupby(["arm", "volume"])[metrics].mean()
