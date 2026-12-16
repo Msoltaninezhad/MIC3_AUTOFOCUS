@@ -1,0 +1,10 @@
+{
+  "pairs": 44884,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "classifier": "RandomForest(200 trees, min_samples_leaf=3, balanced_subsample)",
+  "elapsed_s": 1336.355535799994
+}

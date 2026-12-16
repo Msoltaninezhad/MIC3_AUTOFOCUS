@@ -1,0 +1,9 @@
+# Versions the Task 01 results were produced with (Python 3.10.9, Windows 11).
+numpy==2.2.3
+scipy==1.15.2
+opencv-python==4.11.0.86
+scikit-image==0.25.2
+scikit-learn==1.6.1
+pandas==2.2.3
+tifffile==2025.5.10
+pillow==11.1.0
