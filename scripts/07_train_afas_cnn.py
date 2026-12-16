@@ -27,9 +27,14 @@ def partitions(fold, holdout_date):
             raise ValueError(f"Unknown date {holdout_date}")
         test = list(dates.index[dates == holdout_date])
         available = dates[dates != holdout_date]
-        inner_date = sorted(available.unique())[0]
-        valid = list(available.index[available == inner_date])
-        train = list(available.index[available != inner_date])
+        remaining_dates = sorted(available.unique())
+        if len(remaining_dates) < 3:
+            raise ValueError("Date validation requires at least three remaining dates")
+        n = len(remaining_dates)
+        inner_dates = [remaining_dates[n // 4], remaining_dates[3 * n // 4]]
+        validation_mask = available.isin(inner_dates)
+        valid = list(available.index[validation_mask])
+        train = list(available.index[~validation_mask])
     else:
         plans = data.load_folds()
         plan = next((p for p in plans if p["fold"] == fold), None)
@@ -123,7 +128,9 @@ def train(args, device):
     train_set = Observations(frames, args.protocol)
     valid_set = Observations(frame_manifest(splits["validation"], args.table), args.protocol)
     stats = train_set.polar.clamp_min(1e-30).log()
-    radius = int(train_set.corrections.abs().max().item())
+    radius = 5  # Fixed output vocabulary for the released 7-, 9- and 11-point grids.
+    if train_set.corrections.abs().max().item() > radius:
+        raise ValueError("Training labels exceed the SEM-FASTGym V1 offset vocabulary")
     model = AFASNet(radius, stats.mean(0), stats.std(0).clamp_min(1e-5)).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
     train_loader = make_loader(train_set, args, train_sampler(train_set, args.draws, args.seed))

@@ -1,6 +1,7 @@
 """Project-specific full-frame AFAS estimator. Axis order is always (Z, X, Y)."""
 
 from functools import lru_cache
+import os
 
 import numpy as np
 import pandas as pd
@@ -30,7 +31,7 @@ def frame_manifest(volumes, table):
     return frames
 
 
-@lru_cache(maxsize=256)
+@lru_cache(maxsize=int(os.environ.get("MIC3_FRAME_CACHE_SIZE", "256")))
 def read_pixels(path):
     image = metrics.load_frame(path)
     if image.shape != (388, 388) or image.dtype != np.uint8:
