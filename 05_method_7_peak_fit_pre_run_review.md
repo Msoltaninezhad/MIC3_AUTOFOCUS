@@ -1,0 +1,31 @@
+# Method 7 · Pre-run review of the four-image sharpness-peak fit
+
+**Decision for Claude.** The quadratic fit is mathematically correct. Fix the edge and image-counting semantics before the controller replay. Use unique start coordinates before reporting results for starts solved by both controllers. The existing code can charge different acquisition costs from the released PPO replay for the same requested move.
+
+**Snapshot reviewed.** `MIC3_AUTOFOCUS_claude/scripts/07_four_image_peak_fit.py`, SHA-256 `0a43887e8a035fcad5a0184d0ab1b1d403693a0d03799ecf8d1c3ddef4bb6786`. Line numbers below refer to that uncommitted snapshot. Codex read the script, the PPO replay producer, existing CSV keys and source-provenance records. The review did not execute the script or its synthetic self-test. Wobble reference rows are omitted at the user's request. [Method 7 design](03_all_AFAS_candidates_independent_review.md)
+
+## Fix before the replay
+
+1. **Partial clamp and acquisition count, lines 89–106 and 190–220.** At coordinate +2 with an upper edge of +3, a requested +2 move in the PPO replay yields one image at +3. The peak-fit script counts a blocked attempt and substitutes a −2 move. It also clips a fitted destination in advance and later adds one acquisition per clipped axis. A single combined command can therefore incur several artificial charges. Replay each requested action, return the actual displacement and image, and charge it once under the agreed semantics. If a probe must be retried, charge that subsequent command too. Fit using the positions actually measured, ensure four affinely independent samples, and record first visits at acquisition time. The existing final cap guard correctly labels a path whose total exceeds 50 as a timeout, but earlier counting errors can still change its outcome.
+2. **PPO start identity, lines 374–400.** The existing tables agree on volume and start distance across all 25,346 rows. There are only 487 distinct volume/distance combinations. Swapping two starts in the same combination would pass the assertion and could change the jointly solved subset. Export the three start indices in `ppo_first_visit.csv`, then join one-to-one on volume and all three indices with complete coverage. Until then, separately computed per-region rates remain reportable. Withhold the jointly solved-start timing comparison.
+3. **Revisit stopping, lines 205–216.** A legal single-axis route can pass through a new setting before arriving at a previously visited destination. Its measurement goes into `seen`, but the revisit branch may stop before that new evidence enters a fit. Refit when a path supplied new evidence. Report true cycles separately from fit-confirmed stops. The implementation fits distinct recorded positions, although every repeated acquisition still consumes budget.
+
+## Scientific and statistical checks
+
+| Item | Finding and requested action |
+|---|---|
+| Math and widths, lines 70–99 and 156–171 | For fixed positive widths, expanding the bowl makes the intercept equal to peak height minus the weighted squared peak offset. The recovered centre and height are correct. Independent staircase steps give full rank. The per-region least-squares signs and conversion between grid and DAC curvature are correct. Document ties-to-even rounding and reject nonfinite coefficients. |
+| Leakage and variant selection, lines 279–318 | Only outer-training regions contribute to the median widths and the selected variant. Held-out target sharpness scales reporting only, including the shortfall AUC. The fit receives relative positions. Isolate absolute grid bounds inside the replay environment. Keep the 16 variants, but score them on inner groups excluded from their own width calibration. Refit the winner's widths on all outer-training regions. |
+| Landing distance, lines 184–187 | The reported within-one flag uses maximum per-axis error. An offset of (1,1,1) qualifies even though it takes three single-axis unit moves. Name this measure explicitly and report Manhattan distance ≤1 alongside it. |
+| Withheld arrival and baseline, lines 176–187 and 361–372 | A previously unseen arrival is a valid test of the frozen four-point fit. It may be image six or later because probes can block and the single-axis route can include intermediate frames. Retain the best-of-four baseline and add the nearest observed point's score. Show coverage after excluding repeat arrivals or undefined scale. |
+| Shortfall AUC, lines 262–269 and 361–369 | The rank calculation handles ties correctly. Pooled scores mix regions, and the normalization needs the held-out target and region median. Treat this as a retrospective diagnostic. Report within-region AUC where both landing classes occur and the number of eligible regions. A deployable STOP decision needs a score available during the run. |
+| Uncertainty, lines 391–405 | Paired resampling by region suits an equal-region difference in exact-stop rates. Give wrong-stop differences their own paired interval. For held-out dates, show all seven date effects or cluster uncertainty by date. Keep combined moves as a separate action-space experiment. The released PPO checkpoint is an in-sample, clamped reference. |
+| Provenance, lines 10–13 and 142–151 | The metric columns originate from the pinned SEM-FASTGym Fourier callable. The quadratic estimator is labeled project-specific. Record the table digest and upstream revision with each run, especially for custom table paths. [Metric adapter](mic3/metrics.py) · [Upstream revision](mic3/upstream.py) |
+
+## Synthetic tests to add before running on real data
+
+- Partial overshoot and fully blocked commands should produce the expected sequence of actual positions and acquisition numbers.
+- Stopping exactly on image 50 should succeed when at the target. Needing image 51 should time out. Check first-visit timing as well.
+- A route to a known endpoint that traverses a new position should include the new observation in its next fit.
+- Swapping two PPO rows with equal volume and distance should either be corrected by the coordinate join or fail validation.
+- A held-out arrival score should be predicted using only the initial four distinct observations. Returning to an initial probe should be excluded from this check.
