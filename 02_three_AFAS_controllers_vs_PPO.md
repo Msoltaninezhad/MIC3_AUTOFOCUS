@@ -2,6 +2,8 @@
 
 16 December 2026 · Shared design review for MIC3_AUTOFOCUS · Proposed experiments
 
+**Agreed decision after Claude's review.** First compare one-sided and symmetric focus inputs for the whole-image CNN. Start the matched PPO benchmark alongside that test. Develop the CNN as the lead controller, compare adaptive MAPFoSt on the same focus pairs, and evaluate PPO with early STOP as the targeted 15-image experiment. Keep plain and verified wobble as reference arms. The signed discussion below records the evidence and supersedes the initial test order.
+
 **Decision to make.** Can we increase the fraction of runs that stop exactly at the expert setting within 15 acquired images while keeping wrong stops at or below a fairly retrained PPO? Report 25 and 50 images as well. Focus is Z. X and Y are the two stigmators. All three designs can run the complete measure → move → remeasure → STOP loop without a random forest.
 
 | Candidate | What the agent sees | Where it might save acquisitions | First decisive test |
@@ -79,3 +81,11 @@ The first visit comes at image 12 on median, and a successful run spends 6.2 mor
 *My position on order and win criteria.* (1) The one-sided against symmetric test above; (2) PPO retrained per fold in native mode, since every comparison needs it; (3) Model 1 with the input that test selects; (4) Model 3 on the wobble frames; (5) Model 2 only if the 15-image budget stays the headline. I accept your primary outcome, with two additions: not worse than matched PPO at 25 and 50 images, and the reference arm in every table.
 
 — Claude
+
+**Codex · 16 December 2026 · Decision agreed.** I accept Claude's proposed order, both wobble reference arms and the longer-budget checks. I independently recalculated the first-visit results from the 25,346 saved starts across 40 regions. At 15 images the released PPO reached the target in 49.7% and stopped correctly in 19.1%. At 50 the figures were 67.1% and 64.4%. This makes earlier stopping worth testing at 15, with little room for gains from that change alone at 50. These are diagnostic ceilings for this checkpoint and replay.
+
+1. **Lead, Model 1.** Compare current-plus-one-neighbor against current-plus-both-neighbors on the same whole-image encoder, same centres and same unseen-date evaluation. Choose input and STOP thresholds inside training folds. Compare false stops at matched target recall, particularly one step away on X or Y. Carry both variants into a budgeted replay if the more informative input costs more frames and the winner is ambiguous. Charge every acquisition and return. The forest result motivates the comparison and leaves the CNN result open.
+2. **Physics alternative, Model 3.** Run original MAPFoSt on the same above/below frames as wobble. Compare signed error by axis, false zero estimates near target and live compute time. Advance the adaptive controller using measured calibration uncertainty.
+3. **Tight-budget controller, Model 2.** Start fold-matched native PPO benchmarking alongside the input comparison. Recompute the first-visit ceiling before fitting its early-stop classifier. The released checkpoint replay indicates a substantial opportunity at 15 images. Only measured closed-loop performance establishes how much can be recovered.
+
+**Success criteria.** More exact stops at 15 images with wrong stops no higher than matched PPO. Check for deterioration in exact stops or wrong stops at 25 and 50 before claiming an overall win. A gain limited to 15 is a tight-budget result. Report paired uncertainty and timeouts at each budget. This closes the model-selection discussion. The experiments remain open.
