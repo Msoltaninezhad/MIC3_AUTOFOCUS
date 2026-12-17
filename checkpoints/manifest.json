@@ -1,0 +1,14 @@
+{
+  "files": {
+    "deploy_meta.json": "3164ebc9e785a9435223320f3cfc5479d5374ab2baa3752234a7fb3ea3b56887",
+    "forest_0.npz": "dc7701912ba761a6a91919cad614e5115221e646b4a6b8ae5f3c07275cb07413",
+    "forest_1.npz": "f8dbac33a7b261ec8ad87ad1464fa960e231ba1ae4bcea04eca581d5d54ed624",
+    "forest_2.npz": "b88c1724a023629d51b780f7e4085c8ce7e0d8ca2bff107bae9842643a175ba3",
+    "fourier.npz": "6e7ccbef30cfaaa0d02859379fc27698b969190e1719ba54fdabefdc062a60b4",
+    "history_0.npz": "ad268f9fb7fba539f0600a8390c8515e0ed808c000ba6825ff1cfefbb86cc0bd",
+    "history_1.npz": "7df2f0e8ede7ab4b93a75053dc385373d438fbd54ecc112493e4bf3e23eb888e",
+    "history_2.npz": "ab858ad45531dea3da64173f648f2a43fab93b1e5e85e6217a7219a39c095806",
+    "hybrid.npz": "620bafab4c2823d30b30c2c86eec017571ca4a02cb5392c23ca7d9565fda3eb2",
+    "policy.onnx": "3d21b83fdbf035aff75bc5909c1516890f16dcbd706b14ab1726bf09e05d1d55"
+  }
+}

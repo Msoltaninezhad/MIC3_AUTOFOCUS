@@ -1,0 +1,30 @@
+{
+  "presentation": "2026-12-17_MIC3_PDS_Jena_3.25_submission.pptx",
+  "sha256": "46828de9d26e711db5bbd8cb0ef4233e3e190fc98bb553659a7b2d0ae98cdfab",
+  "values": {
+    "familiar15": {
+      "M00": "22.26%",
+      "M02-AO": "93.41%",
+      "RFm-F+C": "89.17%",
+      "Pred-XY": "92.80%"
+    },
+    "cpu": {
+      "M00": "210.1",
+      "M02-AO": "209.1",
+      "RFm-F+C": "65.7",
+      "Pred-XY": "253.8"
+    },
+    "familiar10": {
+      "M00": "2.58%",
+      "M02-AO": "88.81%",
+      "RFm-F+C": "82.06%",
+      "Pred-XY": "89.72%"
+    },
+    "external15": {
+      "M00": "10.18%",
+      "M02-AO": "31.60%",
+      "RFm-F+C": "82.49%",
+      "Pred-XY": "88.17%"
+    }
+  }
+}

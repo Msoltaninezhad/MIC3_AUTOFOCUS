@@ -1,0 +1,11 @@
+# Separate environment for the historical CPU timing protocol. Python 3.11.
+# First install torch==2.5.1 from the CPU wheel index.
+torch==2.5.1
+numpy==1.26.4
+scipy==1.14.1
+opencv-python==4.10.0.84
+pandas==2.2.3
+psutil==7.0.0
+threadpoolctl==3.6.0
+matplotlib==3.9.4
+pillow==11.1.0

@@ -1,0 +1,7 @@
+# The checksum manifest covers the exact bytes of each release file.
+* -text
+*.csv whitespace=cr-at-eol
+configs/training_pairs.json whitespace=cr-at-eol
+*.npz binary
+*.onnx binary
+*.png binary

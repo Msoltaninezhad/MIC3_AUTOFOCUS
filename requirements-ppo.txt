@@ -1,0 +1,6 @@
+# Optional CPU environment to rebuild and re-export the authors' PPO model.
+-r requirements-cpu.txt
+gymnasium==1.0.0
+stable-baselines3==2.5.0
+onnx==1.17.0
+onnxruntime==1.20.1
