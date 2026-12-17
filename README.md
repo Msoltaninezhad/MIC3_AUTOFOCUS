@@ -8,9 +8,14 @@ Leibniz Institute of Photonic Technology and Friedrich Schiller University Jena,
 
 We compare four controllers for autofocus and astigmatism correction in scanning electron microscopy (SEM). Each controller sees one image at a time and chooses whether to adjust focus (Z), adjust a stigmator (X or Y), or stop. The hybrid combines Fourier features, recent movements and the correction probabilities from three random forests.
 
-**To reproduce the results table and figure**, follow [the CPU quick start](#cpu-quick-start). It uses the included experiment records. To run the four controllers again on micrographs, follow [the image replay](#replay-the-controllers-from-images). Both paths use the released files without retraining.
+**To reproduce the numbers on slide 5**, follow the [CPU quick start](#cpu-quick-start). It uses the included experiment records. To run the four controllers again on micrographs, follow the [image replay](#replay-the-controllers-from-images). Neither path requires retraining.
 
 ## Reported results
+
+![Slide 5 from the PDS Jena presentation comparing the four controllers on accuracy, CPU time, the ten-image budget and external generalization](results/slide5.png)
+
+<details>
+<summary>View the 16 values as a table</summary>
 
 | Controller | Familiar ≤15 images | CPU ms per episode | Familiar ≤10 images | External ≤15 images |
 |---|---:|---:|---:|---:|
@@ -18,6 +23,8 @@ We compare four controllers for autofocus and astigmatism correction in scanning
 | μIQA-AFAS | **93.41%** | 209.1 | 88.81% | 31.60% |
 | FFT-Tuneformer — Contrastive Fourier | 89.17% | **65.7** | 82.06% | 82.49% |
 | FFT-Tuneformer — μIQA-AFAS | 92.80% | 253.8 | **89.72%** | **88.17%** |
+
+</details>
 
 **Success** requires an explicit STOP at the reference setting `(Z, X, Y) = (0, 0, 0)` within the image budget. The first image, probes and returns all count. We average seeds within each region, then give each of the 40 regions equal weight.
 
@@ -47,15 +54,13 @@ python figure.py
 **What to expect**
 
 1. `verify.py` checks the file and checkpoint hashes, reconstructs regional results from [per-start records](results/episodes.npz), checks [CPU timings](results/cpu.csv) and prints the four-controller table. A successful run confirms **654,072 outcomes, 960 regional rows, 480 CPU episodes and 16 presentation values**.
-2. `figure.py` regenerates `outputs/figures/comparison.png`. Compare it with the [reference figure](results/comparison.png) and the [full results table](results/summary.csv). Rate whiskers show the sample standard deviation across regions. Timing whiskers show the interquartile range.
+2. `figure.py` plots the same values in four panels and saves `outputs/figures/comparison.png`. The image above is the original presentation slide. The [full results table](results/summary.csv) includes the sample standard deviation across regions for each rate and the quartiles for CPU time.
 
 To save the recalculated table as a new CSV after generating the figure, run
 
 ```bash
 python -c "from verify import verified; verified().to_csv('outputs/summary.csv', index=False)"
 ```
-
-![Exact STOP rates on familiar and external regions, CPU inference time and performance under a ten-image budget](results/comparison.png)
 
 ## Replay the controllers from images
 
